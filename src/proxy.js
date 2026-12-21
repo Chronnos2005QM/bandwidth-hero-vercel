@@ -1,4 +1,5 @@
 const axios = require('axios');
+const https = require('https');
 const { pick } = require('lodash');
 const shouldCompress = require('./shouldCompress');
 const redirect = require('./redirect');
