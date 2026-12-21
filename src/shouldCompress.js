@@ -1,24 +1,15 @@
 const MIN_COMPRESS_LENGTH = 1024;
-const MIN_TRANSPARENT_COMPRESS_LENGTH = MIN_COMPRESS_LENGTH * 100;
+const IMAGE_FILE_REGEX = /^image\/(jpeg|png|gif|webp)/i;
 
-const IMAGE_FILE_REGEX = /^image\/(jpeg|png|gif|webp)$/i;
-
-function shouldCompress({ headers, params }) {
-  const { originSize, webp } = params;
-  const originType = headers['content-type'];
+function shouldCompress({ headers = {}, params = {} }) {
+  const originSize = Number(params.originSize || 0);
+  const originType = String(headers['content-type'] || params.originType || '');
 
   if (!IMAGE_FILE_REGEX.test(originType)) {
     return false;
   }
 
-  if (originSize === 0) {
-    return false;
-  }
-
-  if (
-    (webp && originSize < MIN_COMPRESS_LENGTH) ||
-    (!webp && originSize < MIN_TRANSPARENT_COMPRESS_LENGTH)
-  ) {
+  if (originSize < MIN_COMPRESS_LENGTH) {
     return false;
   }
 
