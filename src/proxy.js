@@ -36,13 +36,13 @@ async function proxy(req, res) {
     req.params.originSize = response.data.length;
 
     if (shouldCompress(req)) {
-      compress(req, res, response.data);
-    } else {
-      bypass(req, res, response.data);
+      return compress(req, res, response.data);
     }
+    return bypass(req, res, response.data);
   } catch (error) {
-  if (res && !res.headersSent) {
-    return redirect(req, res);
+    if (res && !res.headersSent) {
+      return redirect(req, res);
+    }
   }
 }
 
