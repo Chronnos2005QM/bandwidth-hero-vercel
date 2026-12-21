@@ -41,7 +41,8 @@ async function proxy(req, res) {
       bypass(req, res, response.data);
     }
   } catch (error) {
-    redirect(req, res);
+  if (res && !res.headersSent) {
+    return redirect(req, res);
   }
 }
 
