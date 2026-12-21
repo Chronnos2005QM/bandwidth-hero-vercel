@@ -55,10 +55,11 @@ async function proxy(req, res) {
     }
 
     const buffer = Buffer.from(response.data);
-    copyHeaders(response.headers, res);
+    const safeHeaders = response && response.headers ? response.headers : {};
+    copyHeaders(safeHeaders, res);
     res.setHeader('content-encoding', 'identity');
 
-    req.params.originType = response.headers['content-type'] || '';
+    req.params.originType = safeHeaders['content-type'] || '';
     req.params.originSize = buffer.length;
 
     if (shouldCompress(req)) {
